@@ -1,0 +1,44 @@
+# Docker ignore file
+
+# Dependencies
+node_modules/
+
+# Build output (handled in Dockerfile)
+dist/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Test files
+coverage/
+*.test.ts
+*.spec.ts
+__tests__/
+
+# Documentation
+docs/
+*.md
+LICENSE
+
+# Examples
+examples/
+
+# Docker files (avoid recursion)
+docker-compose*.yml
+
+# Temp
+tmp/
+temp/
+*.log

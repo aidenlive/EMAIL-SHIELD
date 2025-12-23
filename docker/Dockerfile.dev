@@ -1,0 +1,28 @@
+# Email Shield Service - Development Dockerfile
+# Includes hot-reloading support
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies
+RUN npm ci
+
+# Copy configuration
+COPY tsconfig.json ./
+
+# Source code will be mounted as volume in dev
+# COPY src/ ./src/
+# COPY scripts/ ./scripts/
+
+# Environment
+ENV NODE_ENV=development
+
+# Expose port
+EXPOSE 3000
+
+# Start with hot-reloading
+CMD ["npm", "run", "dev"]

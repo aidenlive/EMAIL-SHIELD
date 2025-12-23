@@ -1,0 +1,22 @@
+# Docker Compose for Email Shield Service - Development
+# Usage: docker-compose -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  email-shield-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    container_name: email-shield-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../src:/app/src
+      - ../scripts:/app/scripts
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - HOST=0.0.0.0
+      - FAIL_SAFE_MODE=allow
+      - LOG_LEVEL=debug
